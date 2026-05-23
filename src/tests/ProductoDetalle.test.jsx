@@ -4,6 +4,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 
 vi.mock('../services/productoService.js', () => ({
@@ -12,20 +13,24 @@ vi.mock('../services/productoService.js', () => ({
 }))
 
 import { obtenerProducto } from '../services/productoService.js'
+import { CartProvider } from '../context/CartContext.jsx'
 import ProductoDetalle from '../pages/ProductoDetalle.jsx'
 
 function renderDetalle(id = 'p1') {
   return render(
     <MemoryRouter initialEntries={[`/producto/${id}`]}>
-      <Routes>
-        <Route path="/producto/:id" element={<ProductoDetalle />} />
-      </Routes>
+      <CartProvider>
+        <Routes>
+          <Route path="/producto/:id" element={<ProductoDetalle />} />
+        </Routes>
+      </CartProvider>
     </MemoryRouter>,
   )
 }
 
 beforeEach(() => {
   vi.clearAllMocks()
+  window.localStorage.clear()
 })
 
 describe('ProductoDetalle · CU-2', () => {
@@ -64,7 +69,8 @@ describe('ProductoDetalle · CU-2', () => {
 
     renderDetalle('p2')
 
-    expect(await screen.findByText(/agotado/i)).toBeInTheDocument()
+    const ocurrencias = await screen.findAllByText(/agotado/i)
+    expect(ocurrencias.length).toBeGreaterThanOrEqual(1)
   })
 
   it('muestra error y enlace de regreso si el producto no existe (E1)', async () => {
@@ -80,5 +86,43 @@ describe('ProductoDetalle · CU-2', () => {
     expect(
       screen.getByRole('link', { name: /volver al catálogo/i }),
     ).toBeInTheDocument()
+  })
+
+  it('botón "Agregar al carrito" agrega el producto y muestra confirmación', async () => {
+    obtenerProducto.mockResolvedValue({
+      producto: {
+        id: 'p1',
+        nombre: 'Blazer de Lino',
+        descripcion: 'd',
+        precio: 128,
+        stock: 12,
+        imagen_url: null,
+      },
+    })
+    const user = userEvent.setup()
+    renderDetalle('p1')
+
+    await user.click(
+      await screen.findByRole('button', { name: /agregar al carrito/i }),
+    )
+    expect(screen.getByText(/producto agregado al carrito/i)).toBeInTheDocument()
+  })
+
+  it('el botón queda deshabilitado y dice "Agotado" cuando stock = 0', async () => {
+    obtenerProducto.mockResolvedValue({
+      producto: {
+        id: 'p1',
+        nombre: 'Camisa de Lino',
+        descripcion: 'd',
+        precio: 42,
+        stock: 0,
+        imagen_url: null,
+      },
+    })
+
+    renderDetalle('p1')
+
+    const boton = await screen.findByRole('button', { name: /agotado/i })
+    expect(boton).toBeDisabled()
   })
 })

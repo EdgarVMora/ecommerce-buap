@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext.jsx'
+import { CartProvider } from './context/CartContext.jsx'
 import Layout from './components/Layout.jsx'
 import AuthLayout from './components/AuthLayout.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
@@ -15,29 +16,31 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <Routes>
-          <Route element={<AuthLayout />}>
-            <Route path="/login" element={<Login />} />
-            <Route path="/registro" element={<Registro />} />
-          </Route>
+        <CartProvider>
+          <Routes>
+            <Route element={<AuthLayout />}>
+              <Route path="/login" element={<Login />} />
+              <Route path="/registro" element={<Registro />} />
+            </Route>
 
-          <Route element={<Layout />}>
-            <Route path="/" element={<Inicio />} />
-            <Route path="/explorar" element={<Explorar />} />
-            <Route path="/producto/:id" element={<ProductoDetalle />} />
-            <Route path="/carrito" element={<Carrito />} />
-            <Route
-              path="/cuenta"
-              element={
-                <ProtectedRoute>
-                  <Cuenta />
-                </ProtectedRoute>
-              }
-            />
-          </Route>
+            <Route element={<Layout />}>
+              <Route path="/" element={<Inicio />} />
+              <Route path="/explorar" element={<Explorar />} />
+              <Route path="/producto/:id" element={<ProductoDetalle />} />
+              <Route path="/carrito" element={<Carrito />} />
+              <Route
+                path="/cuenta"
+                element={
+                  <ProtectedRoute>
+                    <Cuenta />
+                  </ProtectedRoute>
+                }
+              />
+            </Route>
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </CartProvider>
       </AuthProvider>
     </BrowserRouter>
   )

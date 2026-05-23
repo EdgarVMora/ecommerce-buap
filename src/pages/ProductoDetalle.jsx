@@ -1,10 +1,14 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useProducto } from '../hooks/useCatalog.js'
+import { useCart } from '../context/CartContext.jsx'
 import { formatearPrecio } from '../lib/formato.js'
 
 export default function ProductoDetalle() {
   const { id } = useParams()
   const { producto, cargando, error } = useProducto(id)
+  const { agregar } = useCart()
+  const [mensaje, setMensaje] = useState(null)
 
   if (cargando) {
     return (
@@ -30,6 +34,11 @@ export default function ProductoDetalle() {
   if (!producto) return null
 
   const agotado = producto.stock <= 0
+
+  function manejarAgregar() {
+    const resultado = agregar({ producto, cantidad: 1 })
+    setMensaje(resultado.mensaje)
+  }
 
   return (
     <section>
@@ -75,6 +84,21 @@ export default function ProductoDetalle() {
             </span>
           )}
         </p>
+
+        <button
+          type="button"
+          onClick={manejarAgregar}
+          disabled={agotado}
+          className="mt-2 w-full rounded bg-[#c45c2a] py-3 font-semibold text-white disabled:opacity-60"
+        >
+          {agotado ? 'Agotado' : 'Agregar al carrito'}
+        </button>
+
+        {mensaje && (
+          <p role="status" className="text-sm text-neutral-700">
+            {mensaje}
+          </p>
+        )}
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { useCart } from '../context/CartContext.jsx'
 
 const destinos = [
   { to: '/', label: 'Inicio', end: true },
@@ -8,6 +9,8 @@ const destinos = [
 ]
 
 export default function BottomNav() {
+  const { totalItems } = useCart()
+
   return (
     <nav
       aria-label="Navegación principal"
@@ -19,10 +22,18 @@ export default function BottomNav() {
           to={to}
           end={end}
           className={({ isActive }) =>
-            `text-sm ${isActive ? 'font-semibold text-[#c45c2a]' : 'text-neutral-600'}`
+            `relative text-sm ${isActive ? 'font-semibold text-[#c45c2a]' : 'text-neutral-600'}`
           }
         >
           {label}
+          {to === '/carrito' && totalItems > 0 && (
+            <span
+              aria-label={`${totalItems} artículos en el carrito`}
+              className="absolute -top-2 -right-4 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#c45c2a] px-1 text-[10px] font-semibold text-white"
+            >
+              {totalItems}
+            </span>
+          )}
         </NavLink>
       ))}
     </nav>

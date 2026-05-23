@@ -12,6 +12,7 @@ vi.mock('../services/productoService.js', () => ({
 }))
 
 import { listarProductos } from '../services/productoService.js'
+import { CartProvider } from '../context/CartContext.jsx'
 import Explorar from '../pages/Explorar.jsx'
 
 const PRODUCTOS_DEMO = [
@@ -44,13 +45,16 @@ const PRODUCTOS_DEMO = [
 function renderExplorar() {
   return render(
     <MemoryRouter>
-      <Explorar />
+      <CartProvider>
+        <Explorar />
+      </CartProvider>
     </MemoryRouter>,
   )
 }
 
 beforeEach(() => {
   vi.clearAllMocks()
+  window.localStorage.clear()
 })
 
 describe('Explorar · CU-2', () => {
