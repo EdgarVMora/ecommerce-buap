@@ -1,0 +1,3 @@
+# Vista — Pantallas (modelo de implementación, Jacobson Cap. 10)
+# Cada archivo .jsx aquí corresponde a una pantalla de docs/wireframes.md.
+# Reglas: presentación pura; no llama a Supabase ni contiene lógica de negocio.

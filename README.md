@@ -1,16 +1,59 @@
-# React + Vite
+# E-commerce BUAP — MVP Iteración 1
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plataforma de comercio electrónico desarrollada como proyecto final de la asignatura **Ingeniería de Software** (NRC 48148) de la **Facultad de Ciencias de la Computación, BUAP**, Primavera 2026.
 
-Currently, two official plugins are available:
+Integrantes: Tototzintle de la Luz Emiliano · Vázquez Mora Edgar.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+Vite · React 19 (componentes funcionales + Hooks) · Tailwind CSS 4 · React Router · React Context API · Supabase (PostgreSQL + Auth + RLS) · Vitest + React Testing Library.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Pasarela de pagos: **solo mock/stub** en este MVP (sin pagos reales, sin Edge Functions, sin despliegue en esta iteración).
 
-## Expanding the ESLint configuration
+## Arquitectura
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+MVC con dependencia estricta **Vista → Controlador → Modelo**:
+
+```
+src/
+├── pages/          # Vista: pantallas
+├── components/     # Vista: UI reutilizable
+├── context/        # Controlador: AuthContext, CartContext
+├── hooks/          # Controlador: useCart, useCheckout, useCatalog
+├── services/       # Modelo: único punto de acceso a Supabase
+│   └── payments/   # PaymentGateway + MockGateway
+├── lib/            # supabaseClient
+└── tests/          # Vitest + RTL
+```
+
+El detalle metodológico, requerimientos, casos de uso y decisiones de stack están en `docs/`. **Esos documentos son la autoridad del proyecto**; `CLAUDE.md` es la versión condensada para asistentes y onboarding rápido.
+
+## Configuración
+
+1. Clonar el repo e instalar dependencias:
+   ```bash
+   npm install
+   ```
+2. Crear `.env` en la raíz tomando como base `.env.example`:
+   ```
+   VITE_SUPABASE_URL=...
+   VITE_SUPABASE_ANON_KEY=...
+   ```
+3. Cargar el esquema en Supabase (Dashboard → SQL Editor → pegar `supabase/esquema_inicial.sql` → Run).
+
+## Comandos
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo (Vite) |
+| `npm run build` | Build de producción |
+| `npm run test` | Pruebas en modo watch (Vitest) |
+| `npm run test:run` | Pruebas en una sola corrida |
+| `npm run lint` | ESLint |
+
+## Documentación
+
+- `docs/CONTEXTO_PROYECTO_Entrega3.md` — Contexto, requerimientos y trazabilidad (Entregas 1 y 2).
+- `docs/DECISIONES_STACK_Y_ARQUITECTURA.md` — Stack, MVC, modelo de datos, decisión de pagos.
+- `docs/wireframes.md` — Pantallas y variantes elegidas.
+- `docs/wireframes/` — Wireframes originales en PDF.

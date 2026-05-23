@@ -1,0 +1,5 @@
+# Modelo — Único punto de acceso a Supabase y lógica de dominio.
+# productoService.js, pedidoService.js, perfilService.js.
+# Implementa las funciones de las especificaciones estructuradas
+# (Modificar_Cantidad_Carrito, Procesar_Pago_Checkout) respetando
+# precondiciones, postcondiciones y efectos colaterales.

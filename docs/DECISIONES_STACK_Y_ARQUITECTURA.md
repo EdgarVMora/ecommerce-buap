@@ -87,7 +87,7 @@ Las clases que requieren persistencia se traducen a estas tablas. Las clases que
 |---|---|---|---|
 | `perfiles` | Usuario / Cliente / Administrador | `id` (FK a `auth.users`), `nombre`, `rol` (`'cliente'`/`'admin'`) | Extiende la tabla de Supabase Auth; el `rol` gobierna el acceso al panel admin vía RLS |
 | `productos` | Producto | `id`, `nombre`, `descripcion`, `precio`, `stock`, `imagen_url`, `activo` | CRUD del Administrador (RU-05) |
-| `pedidos` | Pedido | `id`, `id_usuario` (FK), `estado` (`'pagada'`/`'pendiente'`/`'rechazada'`), `total`, `numero_confirmacion`, `created_at` | RU-04, RU-06 |
+| `pedidos` | Pedido | `id`, `id_usuario` (FK), `estado` (`'pagada'`/`'pendiente'`/`'rechazada'`), `total`, `numero_confirmacion`, `creado_en` | RU-04, RU-06 |
 | `detalle_pedido` | DetallePedido | `id`, `id_pedido` (FK), `id_producto` (FK), `nombre_producto`, `precio_unitario`, `cantidad`, `subtotal` | **Snapshot inmutable**: copia nombre y precio al momento de la compra → integridad histórica (RNF-PRO-03) |
 
 **Carrito / ItemCarrito** → no se persisten en BD en el MVP. Viven en `CartContext` y se respaldan en `localStorage` para sobrevivir recargas (cumple de forma simple la "sesión persistente" de la Característica 1). *Ruta de evolución documentada:* migrar a una tabla `carritos` en Supabase si se requiere persistencia entre dispositivos.

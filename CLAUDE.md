@@ -50,7 +50,7 @@ src/
 
 - `perfiles`: id (FK auth.users), nombre, rol (`'cliente'`/`'admin'`).
 - `productos`: id, nombre, descripcion, precio, stock, imagen_url, activo.
-- `pedidos`: id, id_usuario, estado (`'pagada'`/`'pendiente'`/`'rechazada'`), total, numero_confirmacion, created_at.
+- `pedidos`: id, id_usuario, estado (`'pagada'`/`'pendiente'`/`'rechazada'`), total, numero_confirmacion, creado_en.
 - `detalle_pedido`: id, id_pedido, id_producto, nombre_producto, precio_unitario, cantidad, subtotal (snapshot inmutable).
 
 Carrito e ItemCarrito **no se persisten en BD**: viven en `CartContext` + `localStorage`.

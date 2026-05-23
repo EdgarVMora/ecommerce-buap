@@ -1,0 +1,3 @@
+# Subsistema PasarelaPago.
+# PaymentGateway.js  → contrato (espejo de la «interface» del diagrama).
+# MockGateway.js     → stub (Jacobson Cap. 10.3.2.1) para el MVP.
