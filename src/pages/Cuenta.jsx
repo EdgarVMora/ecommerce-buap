@@ -1,9 +1,10 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 
 export default function Cuenta() {
   const { usuario, perfil, cerrarSesion } = useAuth()
   const navigate = useNavigate()
+  const esAdmin = perfil?.rol === 'admin'
 
   async function manejarCerrarSesion() {
     await cerrarSesion()
@@ -28,10 +29,19 @@ export default function Cuenta() {
         </div>
       </dl>
 
+      {esAdmin && (
+        <Link
+          to="/admin"
+          className="mt-6 block w-full rounded bg-[#c45c2a] py-3 text-center font-semibold text-white"
+        >
+          Ir al panel de administración
+        </Link>
+      )}
+
       <button
         type="button"
         onClick={manejarCerrarSesion}
-        className="mt-8 w-full rounded border border-[#c45c2a] py-3 font-semibold text-[#c45c2a]"
+        className="mt-4 w-full rounded border border-[#c45c2a] py-3 font-semibold text-[#c45c2a]"
       >
         Cerrar sesión
       </button>

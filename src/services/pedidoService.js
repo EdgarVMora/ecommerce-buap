@@ -58,3 +58,17 @@ export async function listarPedidosUsuario(idUsuario) {
   if (error) return { error: { mensaje: error.message } }
   return { pedidos: data ?? [] }
 }
+
+// Característica 6 (RU-06): admin ve todos los pedidos.
+// RLS lo permite solo cuando es_admin() = true.
+export async function listarTodosPedidos() {
+  const { data, error } = await supabase
+    .from('pedidos')
+    .select(
+      'id, estado, total, numero_confirmacion, creado_en, id_usuario, perfiles ( nombre )',
+    )
+    .order('creado_en', { ascending: false })
+
+  if (error) return { error: { mensaje: error.message } }
+  return { pedidos: data ?? [] }
+}

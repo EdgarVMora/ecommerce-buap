@@ -1,0 +1,63 @@
+// Característica 5 · guardia de rol del panel admin.
+
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter, Routes, Route } from 'react-router-dom'
+
+vi.mock('../context/AuthContext.jsx', () => ({
+  useAuth: vi.fn(),
+}))
+
+import { useAuth } from '../context/AuthContext.jsx'
+import AdminRoute from '../components/AdminRoute.jsx'
+
+function renderRuta() {
+  return render(
+    <MemoryRouter initialEntries={['/admin']}>
+      <Routes>
+        <Route
+          path="/admin"
+          element={
+            <AdminRoute>
+              <p>contenido admin</p>
+            </AdminRoute>
+          }
+        />
+        <Route path="/login" element={<p>pantalla login</p>} />
+        <Route path="/" element={<p>inicio público</p>} />
+      </Routes>
+    </MemoryRouter>,
+  )
+}
+
+beforeEach(() => {
+  vi.clearAllMocks()
+})
+
+describe('AdminRoute', () => {
+  it('redirige a /login cuando no hay usuario', () => {
+    useAuth.mockReturnValue({ usuario: null, perfil: null, cargando: false })
+    renderRuta()
+    expect(screen.getByText('pantalla login')).toBeInTheDocument()
+  })
+
+  it('redirige a / cuando el usuario no es admin', () => {
+    useAuth.mockReturnValue({
+      usuario: { id: 'u1' },
+      perfil: { rol: 'cliente' },
+      cargando: false,
+    })
+    renderRuta()
+    expect(screen.getByText('inicio público')).toBeInTheDocument()
+  })
+
+  it('renderiza los children cuando el rol es admin', () => {
+    useAuth.mockReturnValue({
+      usuario: { id: 'u1' },
+      perfil: { rol: 'admin' },
+      cargando: false,
+    })
+    renderRuta()
+    expect(screen.getByText('contenido admin')).toBeInTheDocument()
+  })
+})
