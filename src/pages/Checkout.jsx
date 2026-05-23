@@ -283,7 +283,7 @@ function PasoPago({
           disabled={procesando || (metodo === METODO_TARJETA && !tarjeta.numero.trim())}
           className="flex-[2] rounded bg-[#c45c2a] py-3 font-semibold text-white disabled:opacity-60"
         >
-          {procesando ? 'Procesando…' : `Realizar pago — ${formatearPrecio(total)} 🔒`}
+          {procesando ? 'Procesando…' : `Realizar pago — ${formatearPrecio(total)}`}
         </button>
       </div>
     </div>

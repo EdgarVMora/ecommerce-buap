@@ -2,6 +2,8 @@
 
 @theme {
   --color-terracota: #c45c2a;
+  --color-terracota-700: #a64a20;
+  --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Caveat", system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
 }
@@ -11,8 +13,8 @@ body,
 #root {
   margin: 0;
   min-height: 100svh;
-  background: #ffffff;
+  background: #f8f7f4;
   color: #08060d;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }

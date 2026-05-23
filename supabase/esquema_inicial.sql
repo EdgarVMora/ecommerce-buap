@@ -177,12 +177,12 @@ create policy "detalle_crear"
 -- SQL Editor corre con privilegios que omiten RLS.
 -- =====================================================================
 insert into public.productos (nombre, descripcion, precio, stock, imagen_url) values
-  ('Blazer de Lino',         'Blazer ligero de lino, ideal para clima cálido.', 128.00, 12, null),
-  ('Tenis de Lona',          'Tenis casuales de lona con suela de goma.',        64.00, 25, null),
-  ('Cinturón de Piel',       'Cinturón de piel genuina con hebilla metálica.',   34.00, 40, null),
-  ('Camisa de Lino',         'Camisa de lino transpirable, corte regular.',      42.00, 30, null),
-  ('Pantalón Chino',         'Pantalón chino de corte slim.',                    56.00, 18, null),
-  ('Suéter de Lana Merino',  'Suéter tejido de lana merino, cálido y ligero.',   96.00,  8, null);
+  ('Blazer de Lino',         'Blazer ligero de lino, ideal para clima cálido.', 128.00, 12, 'https://picsum.photos/seed/blazer-lino/600/600'),
+  ('Tenis de Lona',          'Tenis casuales de lona con suela de goma.',        64.00, 25, 'https://picsum.photos/seed/tenis-lona/600/600'),
+  ('Cinturón de Piel',       'Cinturón de piel genuina con hebilla metálica.',   34.00, 40, 'https://picsum.photos/seed/cinturon-piel/600/600'),
+  ('Camisa de Lino',         'Camisa de lino transpirable, corte regular.',      42.00, 30, 'https://picsum.photos/seed/camisa-lino/600/600'),
+  ('Pantalón Chino',         'Pantalón chino de corte slim.',                    56.00, 18, 'https://picsum.photos/seed/pantalon-chino/600/600'),
+  ('Suéter de Lana Merino',  'Suéter tejido de lana merino, cálido y ligero.',   96.00,  8, 'https://picsum.photos/seed/sueter-lana/600/600');
 
 
 -- =====================================================================

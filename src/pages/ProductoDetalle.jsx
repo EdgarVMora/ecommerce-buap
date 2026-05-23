@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useProducto } from '../hooks/useCatalog.js'
 import { useCart } from '../context/CartContext.jsx'
 import { formatearPrecio } from '../lib/formato.js'
+import ImagenProducto from '../components/ImagenProducto.jsx'
 
 export default function ProductoDetalle() {
   const { id } = useParams()
@@ -52,18 +53,12 @@ export default function ProductoDetalle() {
         </Link>
       </div>
 
-      {producto.imagen_url ? (
-        <img
-          src={producto.imagen_url}
-          alt={producto.nombre}
-          className="mt-2 aspect-square w-full object-cover"
-        />
-      ) : (
-        <div
-          className="mt-2 aspect-square w-full bg-neutral-100"
-          aria-hidden="true"
-        />
-      )}
+      <ImagenProducto
+        src={producto.imagen_url}
+        alt={producto.nombre}
+        className="mt-2 aspect-square w-full object-cover"
+      />
+
 
       <div className="space-y-3 px-4 pt-4">
         <h1 className="text-2xl font-semibold">{producto.nombre}</h1>
