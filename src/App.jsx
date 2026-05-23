@@ -8,6 +8,7 @@ import Inicio from './pages/Inicio.jsx'
 import Explorar from './pages/Explorar.jsx'
 import ProductoDetalle from './pages/ProductoDetalle.jsx'
 import Carrito from './pages/Carrito.jsx'
+import Checkout from './pages/Checkout.jsx'
 import Cuenta from './pages/Cuenta.jsx'
 import Login from './pages/Login.jsx'
 import Registro from './pages/Registro.jsx'
@@ -28,6 +29,14 @@ export default function App() {
               <Route path="/explorar" element={<Explorar />} />
               <Route path="/producto/:id" element={<ProductoDetalle />} />
               <Route path="/carrito" element={<Carrito />} />
+              <Route
+                path="/checkout"
+                element={
+                  <ProtectedRoute>
+                    <Checkout />
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/cuenta"
                 element={
