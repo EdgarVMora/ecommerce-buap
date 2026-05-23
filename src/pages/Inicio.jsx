@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { useCatalog } from '../hooks/useCatalog.js'
 import ProductoCard from '../components/ProductoCard.jsx'
 
-const HERO_URL = 'https://picsum.photos/seed/ecommerce-buap-hero/900/1200'
+const HERO_URL =
+  'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&auto=format&fit=crop&q=80'
 
 const VALORES = [
   { titulo: 'Envío gratis', detalle: 'En todos los pedidos' },
@@ -108,7 +109,7 @@ export default function Inicio() {
             </Link>
           </div>
           <img
-            src="https://picsum.photos/seed/banner-buap/240/240"
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=240&auto=format&fit=crop&q=80"
             alt=""
             aria-hidden="true"
             className="h-24 w-24 rounded-lg object-cover"
