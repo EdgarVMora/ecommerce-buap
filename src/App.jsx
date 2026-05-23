@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext.jsx'
 import Layout from './components/Layout.jsx'
 import AuthLayout from './components/AuthLayout.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Explorar from './pages/Explorar.jsx'
 import Carrito from './pages/Carrito.jsx'
@@ -11,21 +13,30 @@ import Registro from './pages/Registro.jsx'
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<AuthLayout />}>
-          <Route path="/login" element={<Login />} />
-          <Route path="/registro" element={<Registro />} />
-        </Route>
+      <AuthProvider>
+        <Routes>
+          <Route element={<AuthLayout />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/registro" element={<Registro />} />
+          </Route>
 
-        <Route element={<Layout />}>
-          <Route path="/" element={<Inicio />} />
-          <Route path="/explorar" element={<Explorar />} />
-          <Route path="/carrito" element={<Carrito />} />
-          <Route path="/cuenta" element={<Cuenta />} />
-        </Route>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Inicio />} />
+            <Route path="/explorar" element={<Explorar />} />
+            <Route path="/carrito" element={<Carrito />} />
+            <Route
+              path="/cuenta"
+              element={
+                <ProtectedRoute>
+                  <Cuenta />
+                </ProtectedRoute>
+              }
+            />
+          </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   )
 }
