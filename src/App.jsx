@@ -5,6 +5,7 @@ import AuthLayout from './components/AuthLayout.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Explorar from './pages/Explorar.jsx'
+import ProductoDetalle from './pages/ProductoDetalle.jsx'
 import Carrito from './pages/Carrito.jsx'
 import Cuenta from './pages/Cuenta.jsx'
 import Login from './pages/Login.jsx'
@@ -23,6 +24,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Inicio />} />
             <Route path="/explorar" element={<Explorar />} />
+            <Route path="/producto/:id" element={<ProductoDetalle />} />
             <Route path="/carrito" element={<Carrito />} />
             <Route
               path="/cuenta"
