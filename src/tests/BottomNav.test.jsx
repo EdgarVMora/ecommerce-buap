@@ -1,3 +1,6 @@
+// Implementa: CP-25, CP-43, CP-44 (plan_de_pruebas.md §7.3 y §7.7)
+// Navegación global del wireframe + badge del carrito (RU-03).
+
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, it, expect, beforeEach } from 'vitest'
@@ -19,7 +22,7 @@ beforeEach(() => {
 })
 
 describe('BottomNav', () => {
-  it('renderiza los 4 destinos del wireframe', () => {
+  it('CP-43 · Renderiza los 4 destinos del wireframe', () => {
     renderBottomNav()
     expect(screen.getByRole('link', { name: /inicio/i })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /explorar/i })).toBeInTheDocument()
@@ -27,14 +30,14 @@ describe('BottomNav', () => {
     expect(screen.getByRole('link', { name: /cuenta/i })).toBeInTheDocument()
   })
 
-  it('no muestra badge cuando el carrito está vacío', () => {
+  it('CP-44 · No muestra el badge cuando el carrito está vacío', () => {
     renderBottomNav()
     expect(
       screen.queryByLabelText(/artículos en el carrito/i),
     ).not.toBeInTheDocument()
   })
 
-  it('muestra el badge con el total de artículos del carrito', () => {
+  it('CP-25 · Muestra el badge con el total de artículos del carrito', () => {
     window.localStorage.setItem(
       'carrito-buap-v1',
       JSON.stringify([

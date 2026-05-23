@@ -1,7 +1,7 @@
-// Pruebas CU-3 · spec Procesar_Pago_Checkout y casos A1/E1.
-// Mockean AuthContext, CartContext, pasarela y pedidoService; verifican que
-// useCheckout respete precondiciones, flujo básico, A1 (efectivo) y E1
-// (pago rechazado).
+// Implementa: CP-26, CP-27, CP-28, CP-29, CP-30 (plan_de_pruebas.md §7.4)
+// Característica 4 · CU-3 Pagar Pedido · RU-04 + spec Procesar_Pago_Checkout.
+// Cubre: postcondición (pedido pagada vinculado al usuario), efecto colateral
+// (vaciar el carrito), A1 (efectivo → pedido pendiente) y E1 (pago rechazado).
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
@@ -39,7 +39,7 @@ beforeEach(() => {
 })
 
 describe('useCheckout · CU-3', () => {
-  it('flujo básico (tarjeta aprobada): crea pedido pagada, vacía el carrito y deja estado exito', async () => {
+  it('CP-26 · CU-3 flujo básico — tarjeta aprobada crea pedido en estado "pagada"', async () => {
     pasarelaPagos.procesarPago.mockResolvedValue({
       estadoTransaccion: true,
       numeroConfirmacion: 'MOCK-ABC',
@@ -67,11 +67,34 @@ describe('useCheckout · CU-3', () => {
       estado: 'pagada',
       numeroConfirmacion: 'MOCK-ABC',
     })
-    expect(vaciarSpy).toHaveBeenCalled()
     expect(result.current.pedido.numero_confirmacion).toBe('MOCK-ABC')
   })
 
-  it('E1 — pago rechazado: no crea pedido ni vacía el carrito', async () => {
+  it('CP-27 · Spec PPC efecto colateral — tras pago aprobado se invoca vaciar() del carrito', async () => {
+    pasarelaPagos.procesarPago.mockResolvedValue({
+      estadoTransaccion: true,
+      numeroConfirmacion: 'MOCK-XYZ',
+      mensaje: 'OK',
+    })
+    crearPedido.mockResolvedValue({
+      pedido: {
+        id: 'pe-2',
+        estado: 'pagada',
+        total: totalMock,
+        numero_confirmacion: 'MOCK-XYZ',
+      },
+    })
+
+    const { result } = renderHook(() => useCheckout())
+    await act(async () => {
+      await result.current.pagarConTarjeta({ tokenTarjeta: '4242424242424242' })
+    })
+
+    await waitFor(() => expect(result.current.estado).toBe('exito'))
+    expect(vaciarSpy).toHaveBeenCalledTimes(1)
+  })
+
+  it('CP-28 · CU-3 E1 — pago rechazado no crea pedido ni vacía el carrito', async () => {
     pasarelaPagos.procesarPago.mockResolvedValue({
       estadoTransaccion: false,
       numeroConfirmacion: null,
@@ -89,9 +112,9 @@ describe('useCheckout · CU-3', () => {
     expect(result.current.error.mensaje).toMatch(/rechazado/i)
   })
 
-  it('A1 — efectivo: crea pedido pendiente sin invocar la pasarela', async () => {
+  it('CP-29 · CU-3 A1 — efectivo crea pedido "pendiente" sin invocar la pasarela', async () => {
     crearPedido.mockResolvedValue({
-      pedido: { id: 'pe-2', estado: 'pendiente', total: totalMock, numero_confirmacion: null },
+      pedido: { id: 'pe-3', estado: 'pendiente', total: totalMock, numero_confirmacion: null },
     })
 
     const { result } = renderHook(() => useCheckout())
@@ -108,7 +131,7 @@ describe('useCheckout · CU-3', () => {
     expect(result.current.pedido.estado).toBe('pendiente')
   })
 
-  it('reintentar limpia el estado de error', async () => {
+  it('CP-30 · Reintentar limpia el estado de error', async () => {
     pasarelaPagos.procesarPago.mockResolvedValue({
       estadoTransaccion: false,
       numeroConfirmacion: null,

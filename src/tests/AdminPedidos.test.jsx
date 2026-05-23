@@ -1,4 +1,5 @@
-// Característica 6 (RU-06) · visualización admin de pedidos.
+// Implementa: CP-41, CP-42 (plan_de_pruebas.md §7.6)
+// Característica 6 · RU-06 · visualización admin de pedidos.
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -26,7 +27,7 @@ beforeEach(() => {
 })
 
 describe('AdminPedidos', () => {
-  it('muestra mensaje cuando no hay pedidos', async () => {
+  it('CP-41 · Estado vacío — muestra mensaje cuando no hay pedidos', async () => {
     listarTodosPedidos.mockResolvedValue({ pedidos: [] })
     renderAdminPedidos()
     expect(
@@ -34,7 +35,7 @@ describe('AdminPedidos', () => {
     ).toBeInTheDocument()
   })
 
-  it('renderiza los pedidos con número, total, estado y usuario', async () => {
+  it('CP-42 · Renderiza pedidos con número, usuario, total y estado (badge)', async () => {
     listarTodosPedidos.mockResolvedValue({
       pedidos: [
         {

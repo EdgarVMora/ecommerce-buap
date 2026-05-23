@@ -1,5 +1,5 @@
-// Pruebas Característica 3 (página Carrito).
-// Verifica render con líneas, controles +/-/eliminar y estado vacío.
+// Implementa: CP-21, CP-22, CP-23, CP-24 (plan_de_pruebas.md §7.3)
+// Característica 3 · CU-2 A1 · RU-03 (UI de la página Carrito).
 
 import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -27,7 +27,7 @@ beforeEach(() => {
 })
 
 describe('Carrito · CU-2 A1', () => {
-  it('muestra estado vacío cuando no hay items', () => {
+  it('CP-21 · Página Carrito — estado vacío con enlace a explorar', () => {
     renderCarrito()
     expect(screen.getByText(/tu carrito está vacío/i)).toBeInTheDocument()
     expect(
@@ -35,7 +35,7 @@ describe('Carrito · CU-2 A1', () => {
     ).toBeInTheDocument()
   })
 
-  it('lista las líneas con sus subtotales y el total general', () => {
+  it('CP-22 · Página Carrito — lista líneas y muestra subtotal/total', () => {
     precargarCarrito([
       {
         id: 'p1',
@@ -61,7 +61,7 @@ describe('Carrito · CU-2 A1', () => {
     expect(screen.getAllByText(/\$250/)[0]).toBeInTheDocument()
   })
 
-  it('aumenta la cantidad al pulsar +', async () => {
+  it('CP-23 · Página Carrito — pulsar + aumenta la cantidad de la línea', async () => {
     precargarCarrito([
       {
         id: 'p1',
@@ -81,7 +81,7 @@ describe('Carrito · CU-2 A1', () => {
     expect(screen.getByText('2')).toBeInTheDocument()
   })
 
-  it('elimina la línea con el botón Eliminar', async () => {
+  it('CP-24 · Página Carrito — botón Eliminar quita la línea', async () => {
     precargarCarrito([
       {
         id: 'p1',

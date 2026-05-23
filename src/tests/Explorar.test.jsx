@@ -1,5 +1,8 @@
-// Pruebas CU-2 (listado) · Característica 2 / RU-02.
-// Verifica carga, búsqueda por nombre y estado vacío.
+// Implementa: CP-06, CP-07, CP-08 (plan_de_pruebas.md §7.2)
+// Característica 2 · CU-2 Catálogo · RU-02
+// Incluye además un test complementario (refuerzo de CP-11) que verifica que
+// el listado también marca "Agotado" cuando stock = 0; no aparece en la
+// matriz del plan pero comparte el código del componente ProductoCard.
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -58,7 +61,7 @@ beforeEach(() => {
 })
 
 describe('Explorar · CU-2', () => {
-  it('renderiza los productos activos en la rejilla', async () => {
+  it('CP-06 · CU-2 flujo básico — renderiza los productos activos en la rejilla', async () => {
     listarProductos.mockResolvedValue({ productos: PRODUCTOS_DEMO })
     renderExplorar()
 
@@ -67,7 +70,7 @@ describe('Explorar · CU-2', () => {
     expect(screen.getByText('Camisa de Lino')).toBeInTheDocument()
   })
 
-  it('marca como "Agotado" los productos con stock 0', async () => {
+  it('Complemento (refuerzo CP-11) — marca "Agotado" en el listado si stock = 0', async () => {
     listarProductos.mockResolvedValue({ productos: PRODUCTOS_DEMO })
     renderExplorar()
 
@@ -75,7 +78,7 @@ describe('Explorar · CU-2', () => {
     expect(screen.getByText(/agotado/i)).toBeInTheDocument()
   })
 
-  it('filtra por nombre al escribir en la búsqueda', async () => {
+  it('CP-07 · Búsqueda filtra por nombre del producto', async () => {
     listarProductos.mockResolvedValue({ productos: PRODUCTOS_DEMO })
     const user = userEvent.setup()
     renderExplorar()
@@ -88,7 +91,7 @@ describe('Explorar · CU-2', () => {
     expect(screen.queryByText('Tenis de Lona')).not.toBeInTheDocument()
   })
 
-  it('muestra estado vacío cuando ningún producto coincide', async () => {
+  it('CP-08 · Estado vacío cuando ningún producto coincide con la búsqueda', async () => {
     listarProductos.mockResolvedValue({ productos: PRODUCTOS_DEMO })
     const user = userEvent.setup()
     renderExplorar()

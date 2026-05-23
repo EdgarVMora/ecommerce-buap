@@ -1,5 +1,5 @@
-// Pruebas CU-1 (Registro) · trazadas a Característica 1 / RU-01.
-// Cubre flujo básico, A1 (correo ya registrado) y E1 (datos inválidos).
+// Implementa: CP-01, CP-02, CP-03 (plan_de_pruebas.md §7.1)
+// Característica 1 · CU-1 Registrarse · RU-01
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -38,7 +38,7 @@ beforeEach(() => {
 })
 
 describe('Registro · CU-1', () => {
-  it('flujo básico: con datos válidos llama al servicio con los datos correctos', async () => {
+  it('CP-01 · CU-1 flujo básico — datos válidos invocan el servicio con la carga correcta', async () => {
     registrarUsuario.mockResolvedValue({ usuario: { id: 'u-1' } })
     const user = userEvent.setup()
     renderRegistro()
@@ -55,7 +55,7 @@ describe('Registro · CU-1', () => {
     })
   })
 
-  it('A1: correo ya registrado → muestra mensaje específico', async () => {
+  it('CP-02 · CU-1 A1 — correo ya registrado muestra mensaje específico', async () => {
     registrarUsuario.mockResolvedValue({
       error: { tipo: 'correo_duplicado', mensaje: 'Ese correo ya está registrado.' },
     })
@@ -72,7 +72,7 @@ describe('Registro · CU-1', () => {
     ).toBeInTheDocument()
   })
 
-  it('E1: datos inválidos → validación inline, no llama al servicio', async () => {
+  it('CP-03 · CU-1 E1 — datos inválidos disparan validación inline y no invocan el servicio', async () => {
     const user = userEvent.setup()
     renderRegistro()
 

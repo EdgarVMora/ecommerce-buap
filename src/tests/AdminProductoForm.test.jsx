@@ -1,4 +1,5 @@
-// Característica 5 (RU-05) · creación de producto desde el admin.
+// Implementa: CP-39, CP-40 (plan_de_pruebas.md §7.5)
+// Característica 5 · RU-05 · creación de producto desde el admin.
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -32,7 +33,7 @@ beforeEach(() => {
 })
 
 describe('AdminProductoForm · nuevo', () => {
-  it('crea un producto con los datos del formulario', async () => {
+  it('CP-39 · Crea un producto con los datos del formulario y navega a la lista', async () => {
     crearProducto.mockResolvedValue({ producto: { id: 'p-nuevo' } })
     const user = userEvent.setup()
     renderNuevo()
@@ -53,7 +54,7 @@ describe('AdminProductoForm · nuevo', () => {
     expect(await screen.findByText('lista admin')).toBeInTheDocument()
   })
 
-  it('valida que el precio sea numérico no negativo', async () => {
+  it('CP-40 · Validación: precio negativo no envía y muestra error inline', async () => {
     const user = userEvent.setup()
     renderNuevo()
 

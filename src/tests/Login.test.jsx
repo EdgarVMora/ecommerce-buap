@@ -1,5 +1,5 @@
-// Pruebas CU-1 (Login) · trazadas a Característica 1 / RU-01.
-// Cubre flujo básico y credenciales inválidas.
+// Implementa: CP-04, CP-05 (plan_de_pruebas.md §7.1)
+// Característica 1 · CU-1 Login · RU-01
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -38,7 +38,7 @@ beforeEach(() => {
 })
 
 describe('Login · CU-1', () => {
-  it('flujo básico: llama al servicio con las credenciales', async () => {
+  it('CP-04 · Login flujo básico — invoca el servicio con las credenciales', async () => {
     iniciarSesion.mockResolvedValue({ usuario: { id: 'u-1' } })
     const user = userEvent.setup()
     renderLogin()
@@ -53,7 +53,7 @@ describe('Login · CU-1', () => {
     })
   })
 
-  it('credenciales inválidas → muestra mensaje de error del servicio', async () => {
+  it('CP-05 · Login credenciales inválidas — muestra mensaje del servicio', async () => {
     iniciarSesion.mockResolvedValue({
       error: {
         tipo: 'credenciales_invalidas',

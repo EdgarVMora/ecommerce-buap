@@ -1,4 +1,5 @@
-// Característica 5 (RU-05) · lista admin + alternar activo.
+// Implementa: CP-37, CP-38 (plan_de_pruebas.md §7.5)
+// Característica 5 · RU-05 · lista admin + alternar activo.
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -37,7 +38,7 @@ beforeEach(() => {
 })
 
 describe('AdminProductos', () => {
-  it('lista productos activos e inactivos con su estado', async () => {
+  it('CP-37 · Lista productos activos e inactivos con su etiqueta de estado', async () => {
     listarTodosProductos.mockResolvedValue({ productos: PRODUCTOS })
     renderAdminProductos()
 
@@ -47,7 +48,7 @@ describe('AdminProductos', () => {
     expect(screen.getByText('inactivo')).toBeInTheDocument()
   })
 
-  it('alterna el estado activo de un producto', async () => {
+  it('CP-38 · Botón "Desactivar" invoca cambiarEstadoProducto con activo=false', async () => {
     listarTodosProductos.mockResolvedValue({ productos: PRODUCTOS })
     cambiarEstadoProducto.mockResolvedValue({
       producto: { ...PRODUCTOS[0], activo: false },

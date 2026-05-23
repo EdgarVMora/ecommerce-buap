@@ -1,9 +1,6 @@
-// Pruebas Característica 3 · CartContext.
-// Verifica de forma directa la especificación estructurada
-// Modificar_Cantidad_Carrito (Entrega 1, sec 3.6):
-//   precondición: id_producto ya existe en el carrito
-//   postcondición: cantidad y totales actualizados
-//   efectos colaterales: ninguno sobre stock físico
+// Implementa: CP-12, CP-13, CP-14, CP-15, CP-16, CP-17, CP-18, CP-19, CP-20
+// (plan_de_pruebas.md §7.3)
+// Característica 3 · CU-2 A1 · RU-03 + spec Modificar_Cantidad_Carrito.
 
 import { describe, it, expect, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
@@ -24,7 +21,7 @@ beforeEach(() => {
 })
 
 describe('CartContext · agregar', () => {
-  it('agrega un producto nuevo y calcula totales', () => {
+  it('CP-12 · Agrega un producto nuevo y calcula totales', () => {
     const { result } = renderHook(() => useCart(), { wrapper })
     act(() => {
       result.current.agregar({ producto: PRODUCTO, cantidad: 2 })
@@ -35,7 +32,7 @@ describe('CartContext · agregar', () => {
     expect(result.current.totalItems).toBe(2)
   })
 
-  it('incrementa la cantidad si el producto ya existe', () => {
+  it('CP-13 · Incrementa la cantidad si el producto ya existe', () => {
     const { result } = renderHook(() => useCart(), { wrapper })
     act(() => result.current.agregar({ producto: PRODUCTO, cantidad: 1 }))
     act(() => result.current.agregar({ producto: PRODUCTO, cantidad: 2 }))
@@ -43,7 +40,7 @@ describe('CartContext · agregar', () => {
     expect(result.current.items[0].cantidad).toBe(3)
   })
 
-  it('no excede el stock disponible', () => {
+  it('CP-14 · Agregar no excede el stock disponible (partición "sobre el tope")', () => {
     const { result } = renderHook(() => useCart(), { wrapper })
     let respuesta
     act(() => {
@@ -54,8 +51,8 @@ describe('CartContext · agregar', () => {
   })
 })
 
-describe('CartContext · Modificar_Cantidad_Carrito (spec)', () => {
-  it('postcondición: actualiza la cantidad y devuelve totales correctos', () => {
+describe('CartContext · Modificar_Cantidad_Carrito (spec estructurada)', () => {
+  it('CP-15 · Postcondición — actualiza cantidad y devuelve subtotal/total correctos', () => {
     const { result } = renderHook(() => useCart(), { wrapper })
     act(() => result.current.agregar({ producto: PRODUCTO, cantidad: 1 }))
 
@@ -70,7 +67,7 @@ describe('CartContext · Modificar_Cantidad_Carrito (spec)', () => {
     expect(result.current.items[0].cantidad).toBe(3)
   })
 
-  it('cantidad <= 0 elimina la línea y reporta el cambio', () => {
+  it('CP-16 · Efecto colateral — nueva_cantidad ≤ 0 elimina la línea', () => {
     const { result } = renderHook(() => useCart(), { wrapper })
     act(() => result.current.agregar({ producto: PRODUCTO, cantidad: 2 }))
 
@@ -84,7 +81,7 @@ describe('CartContext · Modificar_Cantidad_Carrito (spec)', () => {
     expect(result.current.items).toHaveLength(0)
   })
 
-  it('rechaza nueva_cantidad mayor al stock y deja el carrito intacto', () => {
+  it('CP-17 · Validación de stock — nueva_cantidad > stock_disponible no muta el estado', () => {
     const { result } = renderHook(() => useCart(), { wrapper })
     act(() => result.current.agregar({ producto: PRODUCTO, cantidad: 2 }))
 
@@ -99,14 +96,14 @@ describe('CartContext · Modificar_Cantidad_Carrito (spec)', () => {
 })
 
 describe('CartContext · eliminar y vaciar', () => {
-  it('eliminar quita la línea', () => {
+  it('CP-18 · Eliminar quita la línea desde la API del contexto', () => {
     const { result } = renderHook(() => useCart(), { wrapper })
     act(() => result.current.agregar({ producto: PRODUCTO, cantidad: 1 }))
     act(() => result.current.eliminar(PRODUCTO.id))
     expect(result.current.items).toHaveLength(0)
   })
 
-  it('vaciar deja el carrito en cero', () => {
+  it('CP-19 · Vaciar deja el carrito en cero', () => {
     const { result } = renderHook(() => useCart(), { wrapper })
     act(() => result.current.agregar({ producto: PRODUCTO, cantidad: 2 }))
     act(() => result.current.vaciar())
@@ -116,7 +113,7 @@ describe('CartContext · eliminar y vaciar', () => {
 })
 
 describe('CartContext · persistencia localStorage', () => {
-  it('rehidrata el carrito desde localStorage al montar', () => {
+  it('CP-20 · Rehidrata el carrito desde localStorage al montar', () => {
     window.localStorage.setItem(
       'carrito-buap-v1',
       JSON.stringify([

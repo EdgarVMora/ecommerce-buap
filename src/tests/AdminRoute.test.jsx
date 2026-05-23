@@ -1,4 +1,5 @@
-// Característica 5 · guardia de rol del panel admin.
+// Implementa: CP-34, CP-35, CP-36 (plan_de_pruebas.md §7.5)
+// Característica 5 · guardia de rol del panel admin · RU-05.
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -35,13 +36,13 @@ beforeEach(() => {
 })
 
 describe('AdminRoute', () => {
-  it('redirige a /login cuando no hay usuario', () => {
+  it('CP-34 · Redirige a /login cuando no hay usuario autenticado', () => {
     useAuth.mockReturnValue({ usuario: null, perfil: null, cargando: false })
     renderRuta()
     expect(screen.getByText('pantalla login')).toBeInTheDocument()
   })
 
-  it('redirige a / cuando el usuario no es admin', () => {
+  it('CP-35 · Redirige a / cuando el usuario tiene rol distinto de admin', () => {
     useAuth.mockReturnValue({
       usuario: { id: 'u1' },
       perfil: { rol: 'cliente' },
@@ -51,7 +52,7 @@ describe('AdminRoute', () => {
     expect(screen.getByText('inicio público')).toBeInTheDocument()
   })
 
-  it('renderiza los children cuando el rol es admin', () => {
+  it('CP-36 · Renderiza los children cuando el rol es admin', () => {
     useAuth.mockReturnValue({
       usuario: { id: 'u1' },
       perfil: { rol: 'admin' },

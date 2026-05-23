@@ -1,6 +1,5 @@
-// Pruebas CU-2 (detalle) · Característica 2.
-// Cubre render normal, indicador de "Agotado" y caso "no encontrado"
-// (vertiente de E1: producto no disponible).
+// Implementa: CP-09, CP-10, CP-11, CP-45, CP-46 (plan_de_pruebas.md §7.2 y §7.7)
+// Característica 2 · CU-2 · RU-02 (+ integración con Característica 3 / RU-03)
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
@@ -34,7 +33,7 @@ beforeEach(() => {
 })
 
 describe('ProductoDetalle · CU-2', () => {
-  it('muestra nombre, descripción y stock disponible', async () => {
+  it('CP-09 · Detalle muestra nombre, descripción y stock disponible', async () => {
     obtenerProducto.mockResolvedValue({
       producto: {
         id: 'p1',
@@ -55,7 +54,7 @@ describe('ProductoDetalle · CU-2', () => {
     expect(screen.getByText(/stock disponible: 12/i)).toBeInTheDocument()
   })
 
-  it('marca "Agotado" cuando stock es 0', async () => {
+  it('CP-46 · Detalle marca "Agotado" cuando stock = 0 (etiqueta de stock)', async () => {
     obtenerProducto.mockResolvedValue({
       producto: {
         id: 'p2',
@@ -73,7 +72,7 @@ describe('ProductoDetalle · CU-2', () => {
     expect(ocurrencias.length).toBeGreaterThanOrEqual(1)
   })
 
-  it('muestra error y enlace de regreso si el producto no existe (E1)', async () => {
+  it('CP-10 · CU-2 E1 — producto no encontrado muestra error y enlace de regreso', async () => {
     obtenerProducto.mockResolvedValue({
       error: { tipo: 'no_encontrado', mensaje: 'Producto no encontrado.' },
     })
@@ -88,7 +87,7 @@ describe('ProductoDetalle · CU-2', () => {
     ).toBeInTheDocument()
   })
 
-  it('botón "Agregar al carrito" agrega el producto y muestra confirmación', async () => {
+  it('CP-45 · Botón "Agregar al carrito" agrega el producto y muestra confirmación', async () => {
     obtenerProducto.mockResolvedValue({
       producto: {
         id: 'p1',
@@ -108,7 +107,7 @@ describe('ProductoDetalle · CU-2', () => {
     expect(screen.getByText(/producto agregado al carrito/i)).toBeInTheDocument()
   })
 
-  it('el botón queda deshabilitado y dice "Agotado" cuando stock = 0', async () => {
+  it('CP-11 · CU-2 E1 — botón queda deshabilitado y rotulado "Agotado" si stock = 0', async () => {
     obtenerProducto.mockResolvedValue({
       producto: {
         id: 'p1',
